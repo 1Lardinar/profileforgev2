@@ -1,0 +1,11 @@
+'use client'
+
+import { Bell, Bot, Box, BriefcaseBusiness, ChevronDown, CircleUserRound, Globe2, Image, LayoutDashboard, Menu, Package, Palette, Settings, Store, Sparkles } from 'lucide-react'
+import { Brand, SearchButton, ThemeToggle, UserButton } from './primitives'
+
+const workspaceLinks = [{ label: 'Overview', icon: LayoutDashboard, active: true }, { label: 'AI Builder', icon: Bot }, { label: 'Website', icon: Globe2 }, { label: 'Products', icon: Package }, { label: 'Storefront', icon: Store }, { label: 'Brand', icon: Palette }, { label: 'Assets', icon: Image }]
+const delayedLinks = [{ label: 'Marketing', icon: BriefcaseBusiness }, { label: 'Growth', icon: Sparkles }, { label: 'CRM', icon: CircleUserRound }]
+
+export function WorkspaceShell({ children }: { children: React.ReactNode }) {
+  return <div className="workspace-shell"><aside className="workspace-sidebar"><div className="sidebar-brand"><Brand /></div><button className="workspace-switcher"><span><span className="workspace-avatar">NS</span> North Street Studio</span><ChevronDown size={14} /></button><p className="side-label">Workspace</p><nav aria-label="Workspace navigation">{workspaceLinks.map(({ label, icon: Icon, active }) => <a className={`side-link ${active ? 'active' : ''}`} href="#" key={label}><Icon size={16} />{label}</a>)}<p className="side-label">More with Forge</p>{delayedLinks.map(({ label, icon: Icon }) => <span className="side-link disabled" key={label}><Icon size={16} />{label}<small className="coming-badge">COMING SOON</small></span>)}</nav><div className="sidebar-spacer" /><nav aria-label="Account navigation"><a className="side-link" href="#"><Settings size={16} />Settings</a><a className="side-link" href="#"><CircleUserRound size={16} />Profile</a></nav></aside><div className="workspace-main"><header className="workspace-topbar"><div className="breadcrumbs"><span>Workspace</span><span>/</span><strong>Overview</strong></div><div className="top-actions"><button aria-label="Open navigation" className="button button-secondary button-icon"><Menu size={16} /></button><SearchButton /><ThemeToggle /><button aria-label="Notifications" className="button button-secondary button-icon"><Bell size={16} /></button><UserButton /></div></header>{children}</div></div>
+}

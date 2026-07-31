@@ -1,0 +1,9 @@
+import Link from 'next/link'
+import { Brand, PrimaryLink, SocialButtons } from './primitives'
+
+type AuthScreenProps = { mode: 'login' | 'signup' }
+
+export function AuthScreen({ mode }: AuthScreenProps) {
+  const signingUp = mode === 'signup'
+  return <main className="auth-shell"><section className="auth-intro"><Brand light /><p className="auth-quote">A clearer path from big idea to real business.</p><p className="auth-caption">Your business deserves a beautiful place to grow.</p></section><section className="auth-panel"><form className="auth-form"><h1>{signingUp ? 'Create your workspace' : 'Welcome back'}</h1><p>{signingUp ? 'Start building a business presence you are proud of.' : 'Pick up where you left off with Forge.'}</p><SocialButtons /><div className="auth-divider">or continue with email</div>{signingUp && <><div className="field"><label htmlFor="name">Your name</label><input id="name" placeholder="Sarah O’Neil" type="text" /></div><div className="field"><label htmlFor="business">Business name</label><input id="business" placeholder="North Street Studio" type="text" /></div></>}<div className="field"><label htmlFor="email">Email address</label><input id="email" placeholder="you@business.com" type="email" /></div><div className="field"><label htmlFor="password">Password</label><input id="password" placeholder="At least 8 characters" type="password" /></div>{!signingUp && <div className="form-row"><label><input type="checkbox" /> Keep me signed in</label><a href="#">Forgot password?</a></div>}<PrimaryLink className="form-submit" href="/workspace">{signingUp ? 'Create workspace' : 'Continue'}</PrimaryLink><p className="form-footnote">{signingUp ? 'Already have a workspace?' : 'New to Forge?'} <Link href={signingUp ? '/login' : '/signup'}>{signingUp ? 'Log in' : 'Create one'}</Link></p></form></section></main>
+}
